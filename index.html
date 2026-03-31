@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In Loving Memory of Shri Sornamani Agneeswaran (SAS)</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#f7f5f0;--card:#ffffff;--border:#e2ddd4;--gold:#8b7355;--gold-dim:#a89279;
+--text:#4a4540;--text-muted:#8a8279;--heading:#3a3530;--white:#ffffff;
+--input-bg:#faf9f6;--accent:#f0ece4;
+--shadow:0 2px 12px rgba(120,100,70,.07);--shadow-lg:0 4px 20px rgba(120,100,70,.1);
+--rose:#c4a07a;--rose-light:#f5efe7;--sage:#8a9a7a;--sage-light:#eef2ea;
+}
+html{height:100%;overflow:hidden}
+body{
+font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+background:var(--bg);color:var(--text);line-height:1.65;
+height:100vh;overflow:hidden;display:flex;flex-direction:column;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.main-layout{
+flex:1;display:flex;overflow:hidden;min-height:0;
+}
+
+/* ===== LEFT: MEMORIAL BANNER ===== */
+.banner{
+width:40%;flex-shrink:0;display:flex;flex-direction:column;
+background:linear-gradient(170deg,#1a1814 0%,#2a2520 40%,#1e1b17 100%);
+color:#d4cfc6;position:relative;overflow:hidden;
+}
+.banner::before{
+content:"";position:absolute;inset:0;
+background:radial-gradient(ellipse at 50% 20%,rgba(196,160,122,.08),transparent 70%);
+pointer-events:none;
+}
+.banner-scroll{
+flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;
+padding:32px 28px 24px;position:relative;z-index:1;text-align:center;
+}
+
+/* candle */
+.candle-row{display:flex;gap:32px;margin-bottom:20px;opacity:.5}
+.candle-m{display:flex;flex-direction:column;align-items:center}
+.candle-m .fl{
+width:6px;height:10px;
+background:radial-gradient(ellipse at bottom,#d4a854,#c49040 60%,transparent);
+border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+}
+.candle-m .st{width:2px;height:18px;background:linear-gradient(to bottom,#c4a07a,#4a4035);border-radius:1px}
+
+.photo-frame{
+width:100%;max-width:360px;height:25%;margin-bottom:22px;
+border:2px solid rgba(196,160,122,.3);border-radius:8px;overflow:hidden;
+box-shadow:0 4px 24px rgba(0,0,0,.4);background:#1a1814;padding:4px;
+}
+.photo-frame img{
+width:100%;height:100%;object-fit:contain;object-position:center;
+border-radius:5px;display:block;background:#151310;
+}
+.photo-frame .initials{
+display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+font-size:38px;color:var(--rose);letter-spacing:3px;font-weight:bold;
+background:linear-gradient(135deg,#2a2520,#1e1b17);border-radius:5px;
+}
+
+.banner h1{
+font-size:1.25rem;color:#eee8dc;font-weight:normal;
+font-style:italic;letter-spacing:.3px;margin-bottom:4px;line-height:1.4;
+}
+.banner .dates{
+font-size:.78rem;color:var(--rose);letter-spacing:1.5px;font-weight:600;margin-bottom:18px;
+}
+
+.floral-line{
+width:120px;height:1px;margin:0 auto 18px;
+background:linear-gradient(90deg,transparent,rgba(196,160,122,.4),transparent);
+position:relative;
+}
+.floral-line::before{
+content:"❦";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+font-size:12px;color:rgba(196,160,122,.5);background:#1e1b17;padding:0 10px;
+}
+
+.banner .tribute{
+font-size:.82rem;color:#a09888;font-style:italic;line-height:1.8;
+max-width:280px;
+}
+.verse{
+margin-top:20px;padding:14px 18px;
+border-left:2px solid rgba(196,160,122,.25);border-right:2px solid rgba(196,160,122,.25);
+background:rgba(196,160,122,.04);border-radius:6px;
+font-size:.78rem;color:rgba(196,160,122,.7);font-style:italic;line-height:1.8;
+max-width:260px;
+}
+
+/* gallery on banner - removed */
+
+/* ===== RIGHT PANEL ===== */
+.right-panel{
+flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;
+}
+
+/* form area */
+.form-area{
+flex-shrink:0;padding:20px 24px 16px;border-bottom:1px solid var(--border);
+background:var(--white);
+}
+.form-area-title{
+font-size:.76rem;letter-spacing:1.5px;text-transform:uppercase;
+color:var(--gold);font-weight:600;margin-bottom:14px;text-align:center;
+}
+.form-row{display:flex;gap:14px;margin-bottom:12px}
+.form-row .field{flex:1}
+.field{margin-bottom:0}
+.field label{display:block;font-size:.74rem;color:var(--text-muted);margin-bottom:3px;letter-spacing:.4px;font-weight:600}
+.field input,.field textarea{
+width:100%;padding:8px 11px;font-family:inherit;font-size:.84rem;
+background:var(--input-bg);color:var(--text);border:1px solid var(--border);
+border-radius:6px;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus,.field textarea:focus{border-color:var(--gold-dim);box-shadow:0 0 0 3px rgba(139,115,85,.08)}
+.field textarea{resize:none;height:52px}
+.field .error-text{color:#b07060;font-size:.68rem;margin-top:2px;display:none}
+.field.has-error .error-text{display:block}
+.field.has-error input,.field.has-error textarea{border-color:#c09080}
+
+.form-bottom{display:flex;align-items:center;gap:12px;margin-top:10px;justify-content:flex-end}
+
+.btn{
+padding:8px 24px;font-family:inherit;font-size:.8rem;
+background:var(--gold);color:var(--white);border:none;
+border-radius:6px;cursor:pointer;letter-spacing:.7px;font-weight:600;
+transition:background .2s;
+}
+.btn:hover{background:var(--gold-dim)}
+.success-msg{color:var(--sage);font-size:.74rem;font-style:italic;display:none}
+
+/* ===== COMMENTS AREA ===== */
+.comments-area{
+flex:1;overflow-y:auto;padding:16px 20px;min-height:0;background:var(--bg);
+}
+.comments-header{
+font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;
+color:var(--gold);font-weight:600;margin-bottom:12px;text-align:center;
+}
+.comments-list{display:flex;flex-direction:column;gap:12px}
+
+.comment-card{
+background:var(--white);border:1px solid var(--border);border-radius:10px;
+padding:14px 16px;box-shadow:var(--shadow);
+}
+.c-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.c-left{display:flex;align-items:center;gap:8px}
+.c-avatar{
+width:28px;height:28px;border-radius:50%;
+background:linear-gradient(135deg,var(--rose-light),var(--sage-light));
+display:flex;align-items:center;justify-content:center;
+font-size:.64rem;color:var(--gold);font-weight:700;flex-shrink:0;
+border:1px solid var(--border);
+}
+.c-name{font-size:.84rem;color:var(--heading);font-weight:600}
+.c-time{font-size:.66rem;color:var(--text-muted)}
+.c-msg{
+font-size:.82rem;color:var(--text);line-height:1.65;white-space:pre-wrap;
+margin-bottom:6px;
+}
+
+.empty-state{
+text-align:center;padding:30px 16px;color:var(--text-muted);
+font-style:italic;font-size:.82rem;line-height:1.7;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#b0a79b;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#8b7355}
+.banner ::-webkit-scrollbar-thumb{background:rgba(196,160,122,.35)}
+.banner ::-webkit-scrollbar-thumb:hover{background:rgba(196,160,122,.55)}
+
+/* ===== MOBILE ===== */
+@media (max-width:1366px){
+.banner{width:36%}
+.banner-scroll{padding:24px 20px 18px}
+.photo-frame{max-width:320px;height:140px;margin-bottom:14px}
+.banner h1{font-size:1.1rem;line-height:1.3}
+.banner .dates{margin-bottom:12px}
+.banner .tribute{font-size:.76rem;line-height:1.65;max-width:250px}
+.verse{margin-top:12px;padding:10px 12px;font-size:.74rem;line-height:1.6;max-width:240px}
+.form-area{padding:14px 18px 12px}
+.form-row{margin-bottom:8px}
+.field input,.field textarea{padding:7px 9px;font-size:.8rem}
+.field textarea{height:44px}
+.comments-area{padding:12px 14px}
+.comment-card{padding:10px 12px}
+}
+
+@media (max-height:760px){
+html{overflow:hidden}
+body{height:100vh;overflow:hidden;min-height:0}
+.main-layout{min-height:0;overflow:hidden}
+.banner-scroll{padding:18px 16px 14px}
+.candle-row{margin-bottom:12px}
+.photo-frame{max-width:290px;height:120px;margin-bottom:10px}
+.banner h1{font-size:1rem;margin-bottom:2px}
+.banner .dates{font-size:.72rem;margin-bottom:8px}
+.floral-line{margin:0 auto 10px}
+.banner .tribute{font-size:.72rem;line-height:1.5;max-width:220px}
+.verse{margin-top:8px;padding:8px 10px;font-size:.7rem;line-height:1.45;max-width:220px}
+.form-area{padding:10px 14px 10px}
+.form-area-title{margin-bottom:8px}
+.form-row{margin-bottom:6px}
+.field input,.field textarea{padding:6px 8px;font-size:.78rem}
+.field textarea{height:40px}
+.form-bottom{margin-top:6px}
+.btn{padding:6px 18px}
+.comments-area{padding:10px 12px;overflow-y:auto;min-height:0}
+.comment-card{padding:8px 10px}
+}
+
+@media(max-width:768px){
+html{overflow:auto}
+body{height:auto;overflow:auto;flex-direction:column}
+.main-layout{flex-direction:column;overflow:visible}
+.banner{width:100%;min-height:auto}
+.banner-scroll{padding:24px 20px 20px}
+.photo-frame{width:100%;max-width:320px;height:150px}
+.banner h1{font-size:1.1rem}
+.right-panel{overflow:visible}
+.comments-area{overflow:visible}
+.form-row{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="main-layout">
+
+<!-- ===== LEFT: MEMORIAL BANNER ===== -->
+<aside class="banner">
+<div class="banner-scroll">
+<div class="candle-row">
+<div class="candle-m"><div class="fl"></div><div class="st"></div></div>
+<div class="candle-m"><div class="fl"></div><div class="st"></div></div>
+<div class="candle-m"><div class="fl"></div><div class="st"></div></div>
+</div>
+
+<!-- <div class="photo-frame"><div class="initials"><img src="http://elpl2-24-001/SASCondolence/SAS2.PNG"/></div></div> -->
+<div class="photo-frame"><div class="initials"><img src="SAS2.PNG"/></div></div>
+
+<h1>In Loving Memory of<br>Shri Sornamani<br>Agneeswaran</h1>
+<p class="dates">( SAS )&ensp;&middot;&ensp;31 March 2026</p>
+
+<div class="floral-line"></div>
+
+<p class="tribute">
+We are deeply saddened by the sudden passing of our beloved Company Director,
+Shri&nbsp;Sornamani&nbsp;Agneeswaran&nbsp;(SAS), early this morning, 31st&nbsp;March&nbsp;2026.
+<br><br>
+A visionary leader, a compassionate mentor, and a pillar of integrity &mdash;
+his warmth, wisdom, and unwavering dedication will forever remain in our hearts.
+</p>
+
+<div class="verse">
+&ldquo;What we have once enjoyed deeply we can never lose.
+All that we love deeply becomes a part of us.&rdquo;
+</div>
+
+</div>
+</aside>
+
+<!-- ===== RIGHT: FORM + COMMENTS ===== -->
+<div class="right-panel">
+
+<!-- Post Condolence Form -->
+<div class="form-area">
+<p class="form-area-title">Share Your Condolences</p>
+<div class="form-row">
+<div class="field" id="f-name">
+<label for="inp-name">Your Name</label>
+<input type="text" id="inp-name" placeholder="Enter your name" maxlength="100">
+<p class="error-text">Please enter your name.</p>
+</div>
+<div class="field" id="f-msg">
+<label for="inp-msg">Condolence Message</label>
+<textarea id="inp-msg" placeholder="Write your heartfelt message..."></textarea>
+<p class="error-text">Please enter a message.</p>
+</div>
+</div>
+<div class="form-bottom">
+<button class="btn" id="btn-submit">Post</button>
+<p class="success-msg" id="success">Posted. Thank you.</p>
+</div>
+</div>
+
+<!-- Messages of Remembrance -->
+<div class="comments-area">
+<p class="comments-header">Messages of Remembrance</p>
+<div class="comments-list" id="comments"></div>
+</div>
+
+</div>
+</div>
+
+<script src="./condolenceService.js"></script>
+<script>
+const CK="sas_condolences";
+
+function load(k){try{const r=localStorage.getItem(k);return r?JSON.parse(r):[]}catch{return[]}}
+function save(k,a){localStorage.setItem(k,JSON.stringify(a))}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function ini(n){const p=n.trim().split(/\s+/);return p.length>=2?(p[0][0]+p[p.length-1][0]).toUpperCase():n.slice(0,2).toUpperCase()}
+function toDate(v){const d=new Date(v);return Number.isNaN(d.getTime())?new Date():d}
+
+/* ===== COMMENTS ===== */
+function renderComments(sourceList){
+  const el=document.getElementById("comments"),list=Array.isArray(sourceList)?sourceList:load(CK);
+  if(!list.length){el.innerHTML='<p class="empty-state">No messages yet. Be the first to share your remembrance.</p>';return}
+  list.sort((a,b)=>toDate(b.datetime)-toDate(a.datetime));
+  el.innerHTML=list.map(c=>{
+    const d=toDate(c.datetime);
+    const fmt=d.toLocaleString(undefined,{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+    const en=esc(c.name),em=esc(c.message),av=ini(c.name);
+    return `<article class="comment-card">
+      <div class="c-top">
+        <div class="c-left"><div class="c-avatar">${av}</div><span class="c-name">${en}</span></div>
+        <span class="c-time">${fmt}</span>
+      </div>
+      <p class="c-msg">${em}</p>
+    </article>`;
+  }).join("");
+}
+
+async function fetchAndRenderComments(){
+  try{
+    const apiList=await window.condolenceService.hitOnPageLoad();
+    if(!Array.isArray(apiList)){renderComments();return}
+    const mapped=apiList.map(x=>({
+      id:x.Id,
+      name:(x.Name||"").trim(),
+      message:(x.Message||"").trim(),
+      datetime:x.Datetime
+    }));
+    save(CK,mapped);
+    renderComments(mapped);
+  }catch{
+    renderComments();
+  }
+}
+
+async function addComment(){
+  const nE=document.getElementById("inp-name"),mE=document.getElementById("inp-msg");
+  const fN=document.getElementById("f-name"),fM=document.getElementById("f-msg");
+  const suc=document.getElementById("success");
+  let ok=true;
+  fN.classList.remove("has-error");fM.classList.remove("has-error");suc.style.display="none";
+  const name=nE.value.trim(),msg=mE.value.trim();
+  if(!name){fN.classList.add("has-error");ok=false}
+  if(!msg){fM.classList.add("has-error");ok=false}
+  if(!ok)return;
+  try{
+    await window.condolenceService.submitCondolence(name,msg);
+    await fetchAndRenderComments();
+  }catch{
+    const now=new Date().toISOString();
+    const comments=load(CK);
+    comments.push({name,message:msg,datetime:now});
+    comments.sort((a,b)=>toDate(b.datetime)-toDate(a.datetime));
+    save(CK,comments);
+    renderComments();
+  }
+  nE.value="";mE.value="";
+  suc.style.display="inline";
+  setTimeout(()=>{suc.style.display="none"},3500);
+}
+
+/* ===== EVENTS ===== */
+document.getElementById("btn-submit").addEventListener("click",addComment);
+
+fetchAndRenderComments();
+</script>
+</body>
+</html>
